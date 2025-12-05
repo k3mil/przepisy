@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ciasto</string>
+    <string-array name="kategorie_string">
+        <item>ciastka</item>
+        <item>deser</item>
+        <item>trunki</item>
+        <item>pokarm</item>
+    </string-array>
+</resources>
