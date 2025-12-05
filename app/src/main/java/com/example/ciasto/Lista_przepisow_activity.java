@@ -1,6 +1,9 @@
 package com.example.ciasto;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
@@ -37,5 +40,16 @@ public class Lista_przepisow_activity extends AppCompatActivity {
                 przepisArrayList
         );
         listViewPrzepisy.setAdapter(arrayAdapter);
+        listViewPrzepisy.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                int indeksKliknietegoElementu = i;
+                String Kategoria = wybranaKategoria;
+                Intent intent = new Intent(Lista_przepisow_activity.this, PrzepisActivity.class);
+                intent.putExtra("INDEKS", indeksKliknietegoElementu);
+                intent.putExtra("KATEGORIA", Kategoria);
+                startActivity(intent);
+            }
+        });
     }
 }
